@@ -1,0 +1,666 @@
+/* ==========================================================================
+   NUMBER GUESSING GAME & JAVASCRIPT LAB - STYLESHEET
+   Course Assignment: Web Styling & UI Design
+   Author: Student Submission
+   Technology: Pure CSS (Responsive, Modern Glassmorphism, Theme Variables)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Google Fonts Import (with safe system font fallbacks)
+   -------------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* --------------------------------------------------------------------------
+   2. Design System Variables (:root)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Fonts */
+  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-display: 'Outfit', var(--font-sans);
+
+  /* Color Palette */
+  --bg-dark-base: #070b14;
+  --bg-dark-card: rgba(15, 23, 42, 0.85);
+  --bg-dark-input: rgba(30, 41, 59, 0.7);
+
+  /* Accent Gradients */
+  --grad-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+  --grad-game: linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #3b82f6 100%);
+  --grad-secondary: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+  --grad-heading: linear-gradient(135deg, #ffffff 20%, #cbd5e1 60%, #818cf8 100%);
+  --grad-subheading: linear-gradient(135deg, #38bdf8 0%, #c084fc 100%);
+
+  /* Solid Colors */
+  --color-cyan: #38bdf8;
+  --color-emerald: #10b981;
+  --color-purple: #a855f7;
+  --color-indigo: #6366f1;
+  --color-amber: #f59e0b;
+  --color-rose: #f43f5e;
+
+  /* Text Colors */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-faint: #64748b;
+
+  /* Borders & Shadows */
+  --border-glass: rgba(255, 255, 255, 0.12);
+  --border-glow: rgba(99, 102, 241, 0.35);
+  --shadow-elevation: 0 25px 60px -15px rgba(0, 0, 0, 0.85), 0 0 45px -10px rgba(99, 102, 241, 0.25);
+  --shadow-button-primary: 0 10px 25px -5px rgba(99, 102, 241, 0.5);
+  --shadow-button-game: 0 10px 25px -5px rgba(16, 185, 129, 0.45);
+  --shadow-button-secondary: 0 10px 25px -5px rgba(37, 99, 235, 0.45);
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --------------------------------------------------------------------------
+   3. Global Reset & Box Sizing
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. Base Document Canvas (html & body)
+   -------------------------------------------------------------------------- */
+html {
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background-color: var(--bg-dark-base);
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(217, 70, 239, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 50% 90%, rgba(6, 182, 212, 0.16) 0%, transparent 50%),
+    linear-gradient(180deg, #050811 0%, #0b1120 50%, #0f172a 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Safe grid centering: centers content without clipping overflow */
+  display: grid;
+  place-items: center;
+  padding: 40px 16px;
+  position: relative;
+}
+
+/* Ambient Radial Glow */
+html::before {
+  content: '';
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 700px;
+  height: 700px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Universal Card Container (body) */
+body {
+  width: 100%;
+  max-width: 660px;
+  margin: auto;
+  background: var(--bg-dark-card);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-glass);
+  border-radius: 28px;
+  padding: 50px 44px;
+  box-shadow: var(--shadow-elevation);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  animation: cardEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Remove raw HTML line-break spacing in favor of modern flex gaps */
+br {
+  display: none;
+}
+
+
+/* ==========================================================================
+   5. PAGE 1: INDEX.HTML - JAVASCRIPT LAB & PORTAL STYLING
+   ========================================================================== */
+
+/* Top Lab Badge on Index Page */
+body:has(#firstid)::before {
+  content: '⚡ Interactive Web & JavaScript Lab';
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  color: var(--color-cyan);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 20px;
+  border-radius: 9999px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+  display: inline-block;
+}
+
+/* Primary Heading (#firstid) */
+#firstid {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  text-align: center;
+  background: var(--grad-heading);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 6px;
+  width: 100%;
+}
+
+/* Secondary Heading (#secondid) */
+#secondid {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+  font-weight: 700;
+  text-align: center;
+  background: var(--grad-subheading);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+  width: 100%;
+}
+
+/* Subtitle Description (#description) */
+#description {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  font-style: italic;
+  margin-bottom: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+#description::before {
+  content: '✨ "';
+  color: var(--color-cyan);
+  font-style: normal;
+  font-weight: bold;
+}
+
+#description::after {
+  content: '" ✨';
+  color: var(--color-cyan);
+  font-style: normal;
+  font-weight: bold;
+}
+
+/* Tag Links: Direct child links of body (#Tag1, #Tag2) */
+body > a[href="#"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 18px;
+  margin: 0 4px 16px 4px;
+  border-radius: 9999px;
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  color: #c7d2fe;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: all var(--transition-fast);
+}
+
+body > a[href="#"]::before {
+  content: '🏷️';
+  font-size: 0.8rem;
+}
+
+body > a[href="#"]:hover {
+  background: rgba(99, 102, 241, 0.25);
+  border-color: #818cf8;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+}
+
+/* Ordered List (<ol>) */
+ol {
+  width: 100%;
+  list-style: none;
+  counter-reset: custom-counter;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 14px 0 24px 0;
+}
+
+ol li {
+  counter-increment: custom-counter;
+  position: relative;
+  padding: 14px 20px 14px 54px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+}
+
+ol li:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(99, 102, 241, 0.35);
+  transform: translateX(4px);
+}
+
+/* Custom Circular Gradient Counter Badges */
+ol li::before {
+  content: counter(custom-counter);
+  position: absolute;
+  left: 16px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--grad-primary);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+}
+
+/* Link inside list item (<ol li a>) */
+ol li a {
+  color: var(--color-cyan);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+ol li a::after {
+  content: '↗';
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+
+ol li a:hover {
+  color: #7dd3fc;
+  text-decoration: underline;
+}
+
+/* Firstdiv Callout Box (.firstdiv) */
+.firstdiv {
+  width: 100%;
+  padding: 16px 20px;
+  margin: 8px 0 22px 0;
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.12) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  border-left: 4px solid var(--color-indigo);
+  border-radius: 12px;
+  transition: all var(--transition-fast);
+}
+
+.firstdiv:hover {
+  border-left-color: var(--color-cyan);
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.18) 0%, rgba(255, 255, 255, 0.04) 100%);
+}
+
+.firstdiv p {
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.firstdiv p::before {
+  content: '📦';
+  font-size: 1.15rem;
+}
+
+/* Action Buttons (button) */
+button {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 13px 28px;
+  margin: 6px 0 12px 0;
+  width: 100%;
+  max-width: 320px;
+  min-height: 48px;
+  border: none;
+  border-radius: 12px;
+  background: var(--grad-primary);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: var(--shadow-button-primary);
+  transition: all var(--transition-normal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -4px rgba(99, 102, 241, 0.65);
+  filter: brightness(1.1);
+}
+
+button:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+}
+
+/* Button 1 Icon */
+button:nth-of-type(1)::before {
+  content: '⚡';
+  font-size: 1.05rem;
+}
+
+/* Button 2 Variant (Second Button on Index) */
+button:nth-of-type(2) {
+  background: var(--grad-secondary);
+  box-shadow: var(--shadow-button-secondary);
+}
+
+button:nth-of-type(2)::before {
+  content: '🔔';
+  font-size: 1.05rem;
+}
+
+button:nth-of-type(2):hover {
+  box-shadow: 0 14px 28px -4px rgba(37, 99, 235, 0.65);
+}
+
+/* Navigation Links (Game & Calculator) */
+
+/* Secondary Calculator Link */
+a[href="calculator.html"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 24px;
+  margin-top: 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  transition: all var(--transition-fast);
+}
+
+a[href="calculator.html"]::before {
+  content: '🧮';
+  font-size: 1.15rem;
+}
+
+a[href="calculator.html"]:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Hero CTA Button: Launch Number Guessing Game */
+a[href="guess.html"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 18px 30px;
+  margin-top: 14px;
+  border-radius: 16px;
+  background: var(--grad-game);
+  color: #ffffff;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  box-shadow: var(--shadow-button-game);
+  transition: all var(--transition-normal);
+  animation: pulseGreenGlow 3s infinite ease-in-out;
+}
+
+a[href="guess.html"]::before {
+  content: '🎯';
+  font-size: 1.4rem;
+}
+
+a[href="guess.html"]:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 16px 35px -5px rgba(16, 185, 129, 0.65);
+  filter: brightness(1.08);
+}
+
+a[href="guess.html"]:active {
+  transform: translateY(0) scale(0.99);
+}
+
+
+/* ==========================================================================
+   6. PAGE 2: GUESS.HTML - NUMBER GUESSING GAME STYLING
+   ========================================================================== */
+
+/* Target guess.html container (when #firstid is not present) */
+body:not(:has(#firstid)) {
+  max-width: 540px;
+  padding: 56px 42px;
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.7;
+}
+
+/* Fallback styling for the h1 in guess.html across all browsers */
+h1:not(#firstid):not(#secondid) {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 2.85rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 40%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+h1:not(#firstid):not(#secondid)::before {
+  content: '🎮';
+  -webkit-text-fill-color: initial;
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  animation: floatIcon 3s infinite ease-in-out;
+}
+
+/* Game Info Pill Badge (Top of Guessing Game) */
+body:not(:has(#firstid))::before {
+  content: '🎯 Guess 1 to 100 • 5 Attempts Total';
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: var(--color-cyan);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 22px;
+  border-radius: 9999px;
+  margin-bottom: 24px;
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.2);
+  display: inline-block;
+}
+
+/* Play Again Tip Button at Bottom of Guessing Game */
+body:not(:has(#firstid))::after {
+  content: '🔄 Refresh Page (Ctrl + R / F5) to Play Again';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 36px;
+  padding: 14px 28px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+body:not(:has(#firstid)):hover::after {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: var(--color-cyan);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.25);
+}
+
+
+/* ==========================================================================
+   7. KEYFRAME ANIMATIONS
+   ========================================================================== */
+
+/* Smooth Card Fade & Slide-In */
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Ambient Pulsing Glow for Main Game CTA */
+@keyframes pulseGreenGlow {
+  0%, 100% {
+    box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.45);
+  }
+  50% {
+    box-shadow: 0 14px 35px 2px rgba(16, 185, 129, 0.7);
+  }
+}
+
+/* Gentle Floating Animation for Icons */
+@keyframes floatIcon {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+
+/* ==========================================================================
+   8. RESPONSIVE DESIGN (Media Queries)
+   ========================================================================== */
+
+/* Tablets & Small Laptops (<= 768px) */
+@media (max-width: 768px) {
+  html {
+    padding: 24px 14px;
+  }
+
+  body {
+    padding: 40px 26px;
+    border-radius: 22px;
+  }
+
+  body:not(:has(#firstid)) {
+    padding: 44px 26px;
+    font-size: 1.2rem;
+  }
+}
+
+/* Mobile Devices (<= 480px) */
+@media (max-width: 480px) {
+  html {
+    padding: 16px 10px;
+  }
+
+  body {
+    padding: 32px 18px;
+    border-radius: 18px;
+  }
+
+  button {
+    max-width: 100%;
+  }
+
+  ol li {
+    font-size: 0.88rem;
+    padding-left: 48px;
+  }
+
+  body > a[href="#"] {
+    font-size: 0.8rem;
+    padding: 6px 14px;
+  }
+
+  body:not(:has(#firstid))::after {
+    font-size: 0.85rem;
+    padding: 12px 18px;
+  }
+}
+
+/* Accessibility: Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
